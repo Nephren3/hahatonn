@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4c5c">
+<title>Карьерный старт: Караганда</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f1f5f4;color:#14232b}
+header{background:#0f4c5c;color:#fff;position:sticky;top:0;z-index:5;padding:8px 12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:17px;margin:0;line-height:1.2}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:36px;border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#ffb703;color:#14232b;border-color:#ffb703}
+nav{display:flex;gap:4px;margin-top:8px}
+nav button{flex:1;min-height:42px;border:0;background:transparent;color:#cfe3e8;font:inherit;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-pressed=true]{color:#fff;border-bottom-color:#ffb703}
+main{max-width:720px;margin:0 auto;padding:12px}
+h2{font-size:20px;margin:4px 0 6px}
+h3{font-size:18px;margin:6px 0 2px}
+.mut{color:#5a6b72;margin:0 0 8px;font-size:14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+.card.lock{opacity:.62}
+.grp{margin-bottom:16px}
+.grp>b{display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border:2px solid #cbd8d6;background:#fff;border-radius:22px;font:inherit;cursor:pointer;color:#14232b}
+.chip[aria-pressed=true]{background:#0f4c5c;border-color:#0f4c5c;color:#fff}
+.btn{display:block;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#ffb703;color:#14232b;font:inherit;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sec{background:#e3ecea;font-weight:600}
+.btn.wa{background:#25d366;color:#fff}
+.btn.del{background:transparent;color:#b3261e;min-height:40px;font-weight:600}
+.btn[disabled]{background:#d5dcdb;color:#78888e;cursor:not-allowed}
+.tag{display:inline-block;background:#e3f1ee;color:#0f4c5c;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.pct{float:right;font-size:22px;font-weight:800;color:#0f4c5c}
+.bar{height:10px;background:#e3ecea;border-radius:5px;overflow:hidden;margin:8px 0 4px;clear:both}
+.bar i{display:block;height:100%}
+.brk{font-size:13px;color:#5a6b72;margin:0 0 8px}
+.warn{color:#b3261e;font-weight:600;font-size:14px;margin:6px 0}
+.meta{font-size:14px;margin:4px 0}
+ul{padding-left:20px;margin:4px 0 10px}
+li{margin:3px 0}
+details{background:#f1f7f6;border-radius:10px;padding:8px 10px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:5px 4px;text-align:right;border-bottom:1px solid #d6e2e0}
+td:first-child,th:first-child{text-align:left}
+tr.net td{font-weight:700}
+.neg{color:#b3261e}
+.verdict{font-weight:700;margin:8px 0 2px;font-size:14px}
+.note{font-size:12px;color:#5a6b72;margin:4px 0 0}
+footer{max-width:720px;margin:0 auto;padding:8px 12px 28px;font-size:13px;color:#5a6b72;text-align:center}
+footer p{margin:4px 0}
+.ov{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet label{display:block;font-weight:600;margin:10px 0 0;font-size:14px}
+.sheet input,.sheet select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border:2px solid #cbd8d6;border-radius:10px;font:inherit;background:#fff}
+.sheet .row{display:flex;gap:8px;margin-top:14px}
+.err{color:#b3261e;font-weight:600;min-height:20px;margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14232b;color:#fff;padding:10px 18px;border-radius:22px;z-index:30;font-weight:600}
+@media(min-width:640px){.ov{align-items:center}.sheet{border-radius:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 id="h-title"></h1>
+    <div class="lang"><button data-lang="ru">RU</button><button data-lang="kz">KZ</button></div>
+  </div>
+  <nav><button data-tab="form" id="tab-find"></button><button data-tab="bookings" id="tab-bk"></button></nav>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<div class="ov" id="ov" hidden></div>
+<div id="toast" hidden></div>
+
+<script>
+/* ====== НАСТРОЙКИ ====== */
+const CFG={coord:'77786136898'}; // ← номер координатора в формате 7XXXXXXXXXX (без +)
+const NET=0.82;                  // доля зарплаты "на руки" после налогов (≈)
+const COST={k:{rent:120000,exp:90000},a:{rent:230000,exp:120000}}; // аренда 1-комн. и прочие расходы, ₸/мес
+
+/* ====== ДАННЫЕ ====== */
+const DISTR=['center','se','maik','prish','sort'];
+// Матрица примерного времени в пути на автобусе между районами, мин
+const TRAVEL={
+ center:{center:15,se:30,maik:35,prish:50,sort:25},
+ se:{center:30,se:15,maik:55,prish:70,sort:40},
+ maik:{center:35,se:55,maik:15,prish:60,sort:45},
+ prish:{center:50,se:70,maik:60,prish:15,sort:55},
+ sort:{center:25,se:40,maik:45,prish:55,sort:15}
+};
+const DL={
+ ru:{center:'Город / Центр',se:'Юго-Восток',maik:'Майкудук',prish:'Пришахтинск',sort:'Сортировка'},
+ kz:{center:'Қала орталығы',se:'Оңтүстік-Шығыс',maik:'Майқұдық',prish:'Пришахтинск',sort:'Сортировка'}
+};
+const IL={
+ ru:{it:'IT и разработка',industry:'Промышленность и инженерия',design:'Дизайн и медиа',business:'Бизнес и сервис'},
+ kz:{it:'IT және әзірлеу',industry:'Өнеркәсіп және инженерия',design:'Дизайн және медиа',business:'Бизнес және сервис'}
+};
+const DAYS={
+ ru:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
+ kz:['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі']
+};
+// kj/km — Караганда джун/мидл; aj/am — Астана джун/мидл (₸ в месяц, до налогов)
+const OPPS=[
+{id:'qa',fmt:'trial',minAge:14,district:'se',hours:4,tags:['it','design'],company:'IT-хаб «Терриконовая долина»',
+ title:{ru:'Стажёр-тестировщик (QA)',kz:'Стажёр-тестілеуші (QA)'},
+ mentor:{ru:'Данияр Ермекович',kz:'Данияр Ермекұлы'},
+ sal:{kj:300000,km:550000,aj:380000,am:720000},
+ tasks:{ru:['Пройдёшь по сценарию и найдёшь 3 ошибки в мобильном приложении','Запишешь баги в трекер задач простыми словами','Покажешь результат команде на мини-демо'],
+        kz:['Сценарий бойынша жүріп, мобильді қосымшадан 3 қателік табасың','Қателерді тапсырма трекеріне қарапайым тілмен жазасың','Нәтижені командаға шағын демода көрсетесің']}},
+{id:'auto',fmt:'day',minAge:16,district:'center',hours:8,tags:['industry','it'],company:'Завод «КарМашПрибор»',
+ title:{ru:'Инженер-автоматизатор: 1-дневная проба',kz:'Автоматтандыру инженері: 1 күндік сынақ'},
+ mentor:{ru:'Алексей Викторович',kz:'Алексей Викторұлы'},
+ sal:{kj:350000,km:650000,aj:430000,am:800000},
+ tasks:{ru:['Познакомишься с работой контроллера (ПЛК) на учебном стенде','Соберёшь простую схему «датчик — реле» под присмотром наставника','Посмотришь, как оператор следит за линией (только с сопровождением и в спецодежде)'],
+        kz:['Оқу стендісінде контроллердің (ПЛК) жұмысымен танысасың','Тәлімгердің қадағалауымен «датчик — реле» қарапайым схемасын жинайсың','Оператордың желіні қалай бақылайтынын көресің (тек ілесіп жүрумен және арнайы киіммен)']}},
+{id:'content',fmt:'trial',minAge:14,district:'maik',hours:4,tags:['design','business'],company:'Кофейня «Қара Алтын»',
+ title:{ru:'Помощник контент-мейкера',kz:'Контент-мейкер көмекшісі'},
+ mentor:{ru:'Мадина Нурлановна',kz:'Мадина Нұрланқызы'},
+ sal:{kj:220000,km:400000,aj:290000,am:520000},
+ tasks:{ru:['Снимешь 3 вертикальных видео про напитки на телефон','Придумаешь подписи и хэштеги для Instagram/TikTok','Составишь контент-план на неделю'],
+        kz:['Телефонмен сусындар туралы 3 тік бейне түсіресің','Instagram/TikTok үшін жазулар мен хэштегтер ойлап табасың','Аптаға контент-жоспар құрасың']}},
+{id:'logist',fmt:'day',minAge:16,district:'sort',hours:8,tags:['business','industry'],company:'Транспортная компания «СортТранс»',
+ title:{ru:'Теневая смена у логиста',kz:'Логистпен «көлеңке» ауысымы'},
+ mentor:{ru:'Ерлан Бауыржанович',kz:'Ерлан Бауыржанұлы'},
+ sal:{kj:280000,km:500000,aj:350000,am:620000},
+ tasks:{ru:['Посмотришь, как в таблице строится маршрут для 3 машин','Проверишь накладные и найдёшь ошибки в данных','Посидишь на планёрке диспетчеров'],
+        kz:['3 көлікке маршруттың кестеде қалай құрылатынын көресің','Жүкқұжаттарды тексеріп, деректерден қателерді табасың','Диспетчерлердің жоспарлау жиналысында отырасың']}},
+{id:'design',fmt:'trial',minAge:14,district:'center',hours:4,tags:['design','it'],company:'Дизайн-студия «Сарыарка Пиксель»',
+ title:{ru:'Помощник графического дизайнера',kz:'Графикалық дизайнер көмекшісі'},
+ mentor:{ru:'Алия Маратовна',kz:'Әлия Маратқызы'},
+ sal:{kj:250000,km:480000,aj:330000,am:620000},
+ tasks:{ru:['Сделаешь макет афиши для школьного события в Canva или Figma','Подберёшь шрифты и цвета под фирменный стиль','Получишь разбор своей работы от дизайнера'],
+        kz:['Мектеп іс-шарасына афиша макетін Canva немесе Figma-да жасайсың','Фирмалық стильге қаріп пен түстер таңдайсың','Жұмысыңның дизайнерден талдауын аласың']}},
+{id:'sales',fmt:'trial',minAge:14,district:'prish',hours:4,tags:['business'],company:'Торговый дом «Ақ Жол Маркет»',
+ title:{ru:'Помощник менеджера по продажам',kz:'Сату менеджерінің көмекшісі'},
+ mentor:{ru:'Гульнара Сериковна',kz:'Гүлнар Серікқызы'},
+ sal:{kj:230000,km:430000,aj:300000,am:560000},
+ tasks:{ru:['Разберёшь воронку продаж на примере 5 клиентов','Потренируешься отвечать на звонок клиента по скрипту','Посчитаешь скидку и маржу для одного заказа в Excel'],
+        kz:['5 клиент мысалында сату воронкасын талдайсың','Скрипт бойынша клиент қоңырауына жауап беруді жаттығасың','Excel-де бір тапсырыстың жеңілдігі мен маржасын есептейсің']}},
+{id:'lab',fmt:'trial',minAge:14,district:'se',hours:4,tags:['industry'],company:'Лаборатория КарТУ «МатериалТест»',
+ title:{ru:'Лаборант-исследователь материалов',kz:'Материалтанушы зертханашы'},
+ mentor:{ru:'Бекзат Талгатович',kz:'Бекзат Талғатұлы'},
+ sal:{kj:260000,km:470000,aj:330000,am:600000},
+ tasks:{ru:['Рассмотришь шлиф металла под микроскопом','Измеришь твёрдость образцов на учебном приборе','Запишешь результаты в протокол испытаний'],
+        kz:['Микроскоппен металл шлифін қарайсың','Оқу құралында үлгілердің қаттылығын өлшейсің','Нәтижелерді сынақ хаттамасына жазасың']}},
+{id:'web',fmt:'day',minAge:14,district:'maik',hours:8,tags:['it','design'],company:'Студия «Karaganda Web Lab»',
+ title:{ru:'Junior веб-разработчик: день с наставником',kz:'Junior веб-әзірлеуші: тәлімгермен бір күн'},
+ mentor:{ru:'Нурлан Асылбекович',kz:'Нұрлан Асылбекұлы'},
+ sal:{kj:320000,km:600000,aj:400000,am:780000},
+ tasks:{ru:['Соберёшь простую страницу-визитку на HTML и CSS','Исправишь баг в учебном проекте вместе с наставником','Узнаешь, как команда работает с Git и проверкой кода'],
+        kz:['HTML және CSS-пен қарапайым визитка-бет жинайсың','Тәлімгермен бірге оқу жобасындағы қатені түзетесің','Команданың Git және код тексерумен қалай жұмыс істейтінін білесің']}}
+];
+
+/* ====== ПЕРЕВОДЫ ====== */
+const T={
+ru:{title:'Карьерный старт: Караганда',sub:'Найди пробу профессии рядом с домом за 1 минуту',tabFind:'Подбор',tabBk:'Мои записи',
+ s1:'Расскажи о себе',age:'Класс / возраст',a1:'14–15 лет (9 класс)',a2:'16–17 лет (10–11 класс)',dist:'Твой район',int:'Что интересно?',free:'Свободное время',hrs:'{n} ч в неделю',
+ find:'Подобрать возможности',res:'Твои возможности',edit:'← Изменить параметры',match:'совпадение',bInt:'Интерес',bTime:'Время',bRoad:'Дорога',
+ road:'Дорога ~{n} мин на автобусе',roadLong:'дорога дольше 45 минут',need:'Нужно: {n} ч',
+ locked:'Недоступно в 14–15 лет: на тяжёлом производстве только с 16+. Посмотри безопасные форматы ниже.',
+ fmtTrial:'Проба 4 часа',fmtDay:'День с наставником',mentor:'Наставник',todo:'Что сделаешь на пробе',
+ salJ:'Джун',salM:'Мидл',salT:'Зарплата в Караганде',
+ calcT:'Калькулятор: остаться в Караганде vs переехать в Астану',cK:'Караганда',cA:'Астана',c0:'Стартовая зарплата',c3:'Зарплата через 3 года',cRent:'Аренда (1-комн.)',cExp:'Еда, дорога, коммуналка',cNet0:'На руках в начале',cNet3:'На руках через 3 года',
+ note:'После налогов ≈82%. Значения усреднённые, демо-данные.',vSame:'Через 3 года примерно поровну',vA:'Через 3 года в Астане на руках больше на {n}',vK:'Через 3 года в Караганде на руках больше на {n}',
+ apply:'Записаться на 1-дневную пробу / разговор с наставником',formT:'Запись',fName:'Имя',fAge:'Возраст',fMethod:'Способ связи',fContact:'Номер или @username',fDay:'Удобный день',send:'Отправить',cancel:'Отмена',
+ bkT:'Мои записи',bkEmpty:'Пока нет записей. Выбери возможность и нажми «Записаться».',wa:'Отправить заявку координатору в WhatsApp',del:'Удалить',saved:'Заявка сохранена!',
+ errName:'Напиши своё имя',errContact:'Укажи, как с тобой связаться',
+ demo:'Демо-режим: представлены тестовые данные компаний Караганды',priv:'Мы не просим ИИН, фамилию и адрес. Заявки хранятся только в твоём браузере.',
+ waMsg:'Здравствуйте! Хочу записаться: «{title}» ({company}, {district}). Имя: {name}, возраст: {age}. Связь: {method} {contact}. Удобный день: {day}.',
+ who:'Имя, возраст',how:'Связь',day:'День'},
+kz:{title:'Мансап бастауы: Қарағанды',sub:'Үйіңе жақын кәсіп сынағын 1 минутта тап',tabFind:'Іріктеу',tabBk:'Жазылымдарым',
+ s1:'Өзің туралы айт',age:'Сынып / жас',a1:'14–15 жас (9-сынып)',a2:'16–17 жас (10–11-сынып)',dist:'Сенің ауданың',int:'Не қызықтырады?',free:'Бос уақыт',hrs:'аптасына {n} сағ',
+ find:'Мүмкіндіктерді таңдау',res:'Сенің мүмкіндіктерің',edit:'← Параметрлерді өзгерту',match:'сәйкестік',bInt:'Қызығушылық',bTime:'Уақыт',bRoad:'Жол',
+ road:'Жол ~{n} мин автобуспен',roadLong:'жол 45 минуттан ұзақ',need:'Қажет: {n} сағ',
+ locked:'14–15 жасқа қолжетімсіз: ауыр өндірісте тек 16+ бастап. Төмендегі қауіпсіз форматтарды қара.',
+ fmtTrial:'4 сағаттық сынақ',fmtDay:'Тәлімгермен бір күн',mentor:'Тәлімгер',todo:'Сынақта не істейсің',
+ salJ:'Джуниор',salM:'Мидл',salT:'Қарағандыдағы жалақы',
+ calcT:'Калькулятор: Қарағандыда қалу vs Астанаға көшу',cK:'Қарағанды',cA:'Астана',c0:'Бастапқы жалақы',c3:'3 жылдан кейінгі жалақы',cRent:'Жалдау (1 бөлмелі)',cExp:'Тамақ, жол, коммуналдық',cNet0:'Қолға тиетіні (басында)',cNet3:'Қолға тиетіні (3 жылдан соң)',
+ note:'Салықтан кейін ≈82%. Мәндер орташаланған, демо-деректер.',vSame:'3 жылдан кейін шамамен тең',vA:'3 жылдан кейін Астанада қолға {n} көп тиеді',vK:'3 жылдан кейін Қарағандыда қолға {n} көп тиеді',
+ apply:'1 күндік сынаққа / тәлімгермен сөйлесуге жазылу',formT:'Жазылу',fName:'Атың',fAge:'Жасың',fMethod:'Байланыс тәсілі',fContact:'Нөмір немесе @username',fDay:'Ыңғайлы күн',send:'Жіберу',cancel:'Бас тарту',
+ bkT:'Менің жазылымдарым',bkEmpty:'Әзірге жазылым жоқ. Мүмкіндікті таңдап, «Жазылу» батырмасын бас.',wa:'Өтінімді үйлестірушіге WhatsApp-қа жіберу',del:'Жою',saved:'Өтінім сақталды!',
+ errName:'Атыңды жаз',errContact:'Байланыс деректерін көрсет',
+ demo:'Демо-режим: Қарағанды компанияларының тест деректері ұсынылған',priv:'ЖСН, тегі және мекенжайы сұралмайды. Өтінімдер тек сенің браузеріңде сақталады.',
+ waMsg:'Сәлеметсіз бе! Мына мүмкіндікке жазылғым келеді: «{title}» ({company}, {district}). Аты: {name}, жасы: {age}. Байланыс: {method} {contact}. Ыңғайлы күн: {day}.',
+ who:'Аты, жасы',how:'Байланыс',day:'Күні'}
+};
+
+/* ====== СОСТОЯНИЕ ====== */
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const S={lang:load('ks_lang','ru'),p:load('ks_profile',{age:14,district:'center',interest:'it',hours:8}),view:'form',bk:load('ks_bookings',[]),cur:null,draft:null};
+if(!T[S.lang])S.lang='ru';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function t(k,v){let s=T[S.lang][k]!==undefined?T[S.lang][k]:T.ru[k];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
+const money=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ru-RU')+' ₸';
+
+/* ====== СКОРИНГ (чистый JS) ====== */
+function score(o,p){
+  const mins=TRAVEL[p.district][o.district];
+  // 1) Возрастной фильтр: 14–15 лет не допускаются к 16+ сменам (тяжёлое производство)
+  const locked=p.age<16&&o.minAge>=16;
+  // 2) Интерес: главный тег 40, второстепенный 25, нет совпадения 5
+  const ip=o.tags[0]===p.interest?40:(o.tags.indexOf(p.interest)>-1?25:5);
+  // 3) Время: хватает часов — 30, иначе пропорционально
+  const tp=o.hours<=p.hours?30:Math.round(30*p.hours/o.hours);
+  // 4) Дорога: ≤30 мин — 30; 30–45 — плавно до 25; >45 — штраф до 0 на 90 мин
+  let cp;
+  if(mins<=30)cp=30;
+  else if(mins<=45)cp=30-(mins-30)/15*5;
+  else cp=Math.max(0,25-(mins-45)*25/45);
+  cp=Math.round(cp);
+  return {locked,mins,ip,tp,cp,total:locked?-1:ip+tp+cp};
+}
+
+/* ====== ВИДЫ ====== */
+function chips(k,opts,val){
+  return '<div class="chips">'+opts.map(o=>'<button type="button" class="chip" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(val)===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div>';
+}
+function viewForm(){
+  const L=S.lang,p=S.p;
+  return '<div class="card"><h2>'+esc(t('s1'))+'</h2><p class="mut">'+esc(t('sub'))+'</p>'+
+   '<div class="grp"><b>'+esc(t('age'))+'</b>'+chips('age',[[14,t('a1')],[16,t('a2')]],p.age)+'</div>'+
+   '<div class="grp"><b>'+esc(t('dist'))+'</b>'+chips('district',DISTR.map(d=>[d,DL[L][d]]),p.district)+'</div>'+
+   '<div class="grp"><b>'+esc(t('int'))+'</b>'+chips('interest',Object.keys(IL[L]).map(k=>[k,IL[L][k]]),p.interest)+'</div>'+
+   '<div class="grp"><b>'+esc(t('free'))+'</b>'+chips('hours',[4,8,12].map(h=>[h,t('hrs',{n:h})]),p.hours)+'</div>'+
+   '<button class="btn" data-go="results">'+esc(t('find'))+'</button></div>';
+}
+function calc(o){
+  const s=o.sal,K=COST.k,A=COST.a;
+  const k0=s.kj*NET-K.rent-K.exp,k3=s.km*NET-K.rent-K.exp;
+  const a0=s.aj*NET-A.rent-A.exp,a3=s.am*NET-A.rent-A.exp;
+  const diff=a3-k3;
+  let v;
+  if(Math.abs(diff)<20000)v=t('vSame');else if(diff>0)v=t('vA',{n:money(diff)});else v=t('vK',{n:money(-diff)});
+  const cell=n=>'<td class="'+(n<0?'neg':'')+'">'+money(n)+'</td>';
+  return '<details><summary>'+esc(t('calcT'))+'</summary><table><tr><th></th><th>'+esc(t('cK'))+'</th><th>'+esc(t('cA'))+'</th></tr>'+
+   '<tr><td>'+esc(t('c0'))+'</td><td>'+money(s.kj)+'</td><td>'+money(s.aj)+'</td></tr>'+
+   '<tr><td>'+esc(t('c3'))+'</td><td>'+money(s.km)+'</td><td>'+money(s.am)+'</td></tr>'+
+   '<tr><td>'+esc(t('cRent'))+'</td><td>−'+money(K.rent)+'</td><td>−'+money(A.rent)+'</td></tr>'+
+   '<tr><td>'+esc(t('cExp'))+'</td><td>−'+money(K.exp)+'</td><td>−'+money(A.exp)+'</td></tr>'+
+   '<tr class="net"><td>'+esc(t('cNet0'))+'</td>'+cell(k0)+cell(a0)+'</tr>'+
+   '<tr class="net"><td>'+esc(t('cNet3'))+'</td>'+cell(k3)+cell(a3)+'</tr></table>'+
+   '<p class="verdict">'+esc(v)+'</p><p class="note">'+esc(t('note'))+'</p></details>';
+}
+function card(x){
+  const o=x.o,r=x.r,L=S.lang;
+  let h='<article class="card'+(r.locked?' lock':'')+'"><span class="tag">'+esc(t(o.fmt==='day'?'fmtDay':'fmtTrial'))+' · '+o.minAge+'+</span>';
+  if(!r.locked){
+    const col=r.total>=75?'#2a9d8f':r.total>=50?'#f4a261':'#c9707a';
+    h+='<span class="pct">'+r.total+'%</span><h3>'+esc(o.title[L])+'</h3><p class="mut">'+esc(o.company)+' · '+esc(DL[L][o.district])+'</p>'+
+       '<div class="bar"><i style="width:'+r.total+'%;background:'+col+'"></i></div>'+
+       '<p class="brk">'+esc(t('match'))+': '+esc(t('bInt'))+' '+r.ip+'/40 · '+esc(t('bTime'))+' '+r.tp+'/30 · '+esc(t('bRoad'))+' '+r.cp+'/30</p>';
+  }else{
+    h+='<h3>'+esc(o.title[L])+'</h3><p class="mut">'+esc(o.company)+' · '+esc(DL[L][o.district])+'</p><p class="warn">'+esc(t('locked'))+'</p>';
+  }
+  h+='<p class="meta">🚌 '+esc(t('road',{n:r.mins}))+(r.mins>45?' <span class="warn">('+esc(t('roadLong'))+')</span>':'')+
+     '<br>⏱ '+esc(t('need',{n:o.hours}))+(o.hours>S.p.hours?' <span class="warn">&gt; '+esc(t('hrs',{n:S.p.hours}))+'</span>':'')+'</p>';
+  h+='<p class="meta"><b>'+esc(t('todo'))+':</b></p><ul>'+o.tasks[L].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  h+='<p class="meta"><b>'+esc(t('mentor'))+':</b> '+esc(o.mentor[L])+'</p>';
+  h+='<p class="meta"><b>'+esc(t('salT'))+':</b> '+esc(t('salJ'))+' '+money(o.sal.kj)+' · '+esc(t('salM'))+' '+money(o.sal.km)+'</p>';
+  h+=calc(o);
+  h+='<button class="btn" data-apply="'+o.id+'"'+(r.locked?' disabled':'')+'>'+esc(t('apply'))+'</button></article>';
+  return h;
+}
+function viewResults(){
+  const list=OPPS.map(o=>({o:o,r:score(o,S.p)})).sort((a,b)=>b.r.total-a.r.total);
+  return '<button class="btn sec" data-go="form" style="margin-bottom:12px">'+esc(t('edit'))+'</button><h2>'+esc(t('res'))+'</h2>'+
+   '<p class="mut">'+esc(S.p.age===14?t('a1'):t('a2'))+' · '+esc(DL[S.lang][S.p.district])+' · '+esc(IL[S.lang][S.p.interest])+' · '+esc(t('hrs',{n:S.p.hours}))+'</p>'+
+   list.map(card).join('');
+}
+function waLink(b,o){
+  const msg=t('waMsg',{title:o.title[S.lang],company:o.company,district:DL[S.lang][o.district],name:b.name,age:b.age,
+    method:b.method==='telegram'?'Telegram':'WhatsApp',contact:b.contact,day:DAYS[S.lang][b.day]});
+  return 'https://wa.me/'+CFG.coord+'?text='+encodeURIComponent(msg);
+}
+function viewBookings(){
+  let h='<h2>'+esc(t('bkT'))+'</h2>';
+  if(!S.bk.length)return h+'<div class="card"><p>'+esc(t('bkEmpty'))+'</p></div>';
+  return h+S.bk.map(b=>{
+    const o=OPPS.find(x=>x.id===b.oid);if(!o)return '';
+    return '<div class="card"><span class="tag">'+esc(t(o.fmt==='day'?'fmtDay':'fmtTrial'))+'</span><h3>'+esc(o.title[S.lang])+'</h3>'+
+     '<p class="mut">'+esc(o.company)+' · '+esc(DL[S.lang][o.district])+'</p>'+
+     '<p class="meta"><b>'+esc(t('who'))+':</b> '+esc(b.name)+', '+esc(b.age)+'<br><b>'+esc(t('how'))+':</b> '+(b.method==='telegram'?'Telegram':'WhatsApp')+' '+esc(b.contact)+
+     '<br><b>'+esc(t('day'))+':</b> '+esc(DAYS[S.lang][b.day])+'</p>'+
+     '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(b,o)+'">'+esc(t('wa'))+'</a>'+
+     '<button class="btn del" data-del="'+b.id+'">'+esc(t('del'))+'</button></div>';
+  }).join('');
+}
+
+/* ====== МОДАЛКА ЗАПИСИ ====== */
+function openModal(id){
+  S.cur=id;S.draft={name:'',age:S.p.age,method:'whatsapp',contact:'',day:'0'};
+  $('#ov').hidden=false;renderModal();
+}
+function closeModal(){$('#ov').hidden=true;S.cur=null}
+function renderModal(){
+  const o=OPPS.find(x=>x.id===S.cur),d=S.draft,L=S.lang;
+  const ages=S.p.age<16?[14,15]:[16,17];
+  $('#ov').innerHTML='<form id="bf" class="sheet" novalidate><h2>'+esc(t('formT'))+'</h2><p class="mut">'+esc(o.title[L])+' · '+esc(o.company)+'</p>'+
+   '<label>'+esc(t('fName'))+'<input name="name" maxlength="30" autocomplete="given-name" value="'+esc(d.name)+'"></label>'+
+   '<label>'+esc(t('fAge'))+'<select name="age">'+ages.map(a=>'<option value="'+a+'"'+(+d.age===a?' selected':'')+'>'+a+'</option>').join('')+'</select></label>'+
+   '<label>'+esc(t('fMethod'))+'<select name="method"><option value="whatsapp"'+(d.method==='whatsapp'?' selected':'')+'>WhatsApp</option><option value="telegram"'+(d.method==='telegram'?' selected':'')+'>Telegram</option></select></label>'+
+   '<label>'+esc(t('fContact'))+'<input name="contact" maxlength="40" inputmode="text" placeholder="+7 7XX XXX XX XX / @username" value="'+esc(d.contact)+'"></label>'+
+   '<label>'+esc(t('fDay'))+'<select name="day">'+DAYS[L].map((n,i)=>'<option value="'+i+'"'+(+d.day===i?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'+
+   '<p class="err" id="merr"></p><div class="row"><button type="button" class="btn sec" data-close>'+esc(t('cancel'))+'</button><button type="submit" class="btn">'+esc(t('send'))+'</button></div></form>';
+}
+
+/* ====== РЕНДЕР ====== */
+function render(){
+  document.documentElement.lang=S.lang==='kz'?'kk':'ru';
+  $('#h-title').textContent=t('title');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $('#tab-find').textContent=t('tabFind');
+  $('#tab-bk').textContent=t('tabBk')+' ('+S.bk.length+')';
+  $('#tab-find').setAttribute('aria-pressed',S.view!=='bookings');
+  $('#tab-bk').setAttribute('aria-pressed',S.view==='bookings');
+  $('#foot').innerHTML='<p>'+esc(t('demo'))+'</p><p>'+esc(t('priv'))+'</p>';
+  $('#app').innerHTML=S.view==='results'?viewResults():S.view==='bookings'?viewBookings():viewForm();
+  if(!$('#ov').hidden)renderModal();
+}
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},2200)}
+
+/* ====== СОБЫТИЯ ====== */
+document.addEventListener('click',function(e){
+  const el=e.target.closest('button,[data-lang]');if(!el)return;
+  const d=el.dataset;
+  if(d.lang){S.lang=d.lang;save('ks_lang',S.lang);render();return}
+  if(d.tab){S.view=d.tab;render();window.scrollTo(0,0);return}
+  if(d.k){S.p[d.k]=(d.k==='age'||d.k==='hours')?+d.v:d.v;save('ks_profile',S.p);render();return}
+  if(d.go){S.view=d.go;render();window.scrollTo(0,0);return}
+  if(d.apply){openModal(d.apply);return}
+  if('close' in d){closeModal();return}
+  if(d.del){S.bk=S.bk.filter(b=>String(b.id)!==d.del);save('ks_bookings',S.bk);render();return}
+});
+document.addEventListener('input',function(e){
+  if(e.target.form&&e.target.form.id==='bf')S.draft[e.target.name]=e.target.value;
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='bf')return;
+  e.preventDefault();
+  const d=S.draft,name=d.name.trim(),contact=d.contact.trim(),er=$('#merr');
+  if(!name){er.textContent=t('errName');return}
+  if(contact.length<3){er.textContent=t('errContact');return}
+  S.bk.unshift({id:Date.now(),oid:S.cur,name:name,age:+d.age,method:d.method,contact:contact,day:+d.day});
+  save('ks_bookings',S.bk);closeModal();S.view='bookings';render();window.scrollTo(0,0);toast(t('saved'));
+});
+$('#ov').addEventListener('click',function(e){if(e.target.id==='ov')closeModal()});
+render();
+</script>
+</body>
+</html>
