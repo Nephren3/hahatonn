@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4c5c">
+<title>Карьерный старт: Караганда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Manrope: кириллица и кириллица-ext (Қ Ә Ө Ү Ұ Ң Ғ І Һ). Шрифт грузится не блокируя показ страницы -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,cyrillic-ext" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,cyrillic-ext"></noscript>
+<style>
+:root{--bg:#f2f6f5;--ink:#14232b;--mut:#566870;--pri:#0f4c5c;--acc:#ffb703;--line:#d3e0de;--soft:#e8f1ef;--bad:#b3261e;--r:12px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:400 16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+header{background:var(--pri);color:#fff;position:sticky;top:0;z-index:5;padding:10px 12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:18px;font-weight:700;margin:0;line-height:1.25;letter-spacing:-.01em}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:38px;border:1px solid #ffffff80;background:transparent;color:#fff;border-radius:var(--r);font-size:15px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+nav{display:flex;gap:4px;margin-top:8px}
+nav button{flex:1;min-height:44px;border:0;background:transparent;color:#cfe3e8;font-size:15px;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-pressed=true]{color:#fff;border-bottom-color:var(--acc)}
+main{max-width:720px;margin:0 auto;padding:16px 12px 8px}
+h2{font-size:22px;font-weight:700;margin:0 0 4px;line-height:1.25;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:700;margin:0;line-height:1.3;letter-spacing:-.01em}
+.mut{color:var(--mut);margin:0 0 12px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card.lock{opacity:.7}
+.grp{margin-bottom:16px}
+.grp>b{display:block;margin-bottom:8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border:2px solid var(--line);background:#fff;border-radius:var(--r);font-size:15px;font-weight:500;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.btn{display:block;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r);background:var(--acc);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;line-height:1.3}
+.btn.sec{background:var(--soft);font-weight:600}
+.btn.wa{background:#1f9d55;color:#fff;margin-top:4px}
+.btn.del{background:transparent;color:var(--bad);min-height:44px;font-weight:600}
+.btn[disabled]{background:#d5dcdb;color:#6b7b81;cursor:not-allowed}
+.bs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.b{display:inline-block;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:600;line-height:1.4}
+.b.f{background:var(--pri);color:#fff}
+.b.a{background:#ffe3a3;color:#5a3d00}
+.b.i{background:var(--soft);color:var(--pri)}
+.b.l{background:#fde2df;color:#8c1d18}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pct{font-size:24px;font-weight:700;color:var(--pri);line-height:1.2;white-space:nowrap}
+.co{margin:2px 0 0;color:var(--mut);font-size:14px}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;border-radius:6px}
+.brk{font-size:13px;color:var(--mut);margin:0 0 12px}
+.warn{color:var(--bad);font-weight:600;font-size:14px;margin:10px 0}
+.meta{font-size:14px;margin:6px 0}
+ul{padding-left:20px;margin:4px 0 12px}
+li{margin:4px 0;font-size:15px}
+details{background:#f3f8f7;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;margin:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line);font-weight:500}
+th{font-weight:700}
+td:first-child,th:first-child{text-align:left}
+tr.net td{font-weight:700}
+.neg{color:var(--bad)}
+.verdict{font-weight:700;margin:10px 0 2px;font-size:14px}
+.note{font-size:12px;color:var(--mut);margin:4px 0 0}
+footer{max-width:720px;margin:0 auto;padding:8px 12px 24px;font-size:13px;color:var(--mut);text-align:center}
+footer p{margin:4px 0}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:10px!important}
+.ver{background:var(--soft);color:var(--pri);border-radius:8px;padding:4px 10px;font-weight:700}
+.lnk{min-height:36px;padding:4px 12px;border:1px solid var(--line);background:#fff;color:var(--pri);border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ov{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet label{display:block;font-weight:600;margin:12px 0 0;font-size:14px}
+.sheet input,.sheet select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:2px solid var(--line);border-radius:var(--r);font-size:16px;font-weight:500;background:#fff;color:var(--ink)}
+.sheet input[aria-invalid=true]{border-color:var(--bad)}
+.ferr{color:var(--bad);font-weight:600;font-size:13px;margin:4px 0 0;min-height:0}
+.sheet .row{display:flex;gap:8px;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r);z-index:30;font-weight:600;font-size:14px;max-width:90vw;text-align:center}
+.tp{max-width:720px;margin:0 auto 24px;padding:0 12px}
+.tp .box{background:#101c22;color:#e6f0f2;border-radius:var(--r);padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.tp h4{margin:0 0 8px;font-size:14px}
+.tp .r{display:flex;gap:10px;padding:6px 0;border-top:1px solid #ffffff22}
+.tp .st{font-weight:700;min-width:42px}
+.tp .pass{color:#5ee2a0}
+.tp .fail{color:#ff8a80}
+.tp small{display:block;color:#9fb4bb}
+@media(min-width:640px){.ov{align-items:center}.sheet{border-radius:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 id="h-title"></h1>
+    <div class="lang"><button data-lang="ru">RU</button><button data-lang="kz">KZ</button></div>
+  </div>
+  <nav><button data-tab="form" id="tab-find"></button><button data-tab="bookings" id="tab-bk"></button></nav>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<section class="tp" id="tests" hidden></section>
+<div class="ov" id="ov" hidden></div>
+<div id="toast" hidden></div>
+
+<script>
+/* ====== НАСТРОЙКИ ====== */
+const VERSION='v1.1';
+const CFG={coord:'77000000000'}; // ← номер координатора в формате 7XXXXXXXXXX (без +)
+const NET=0.82;                  // доля зарплаты "на руки" после налогов (≈)
+const COST={k:{rent:120000,exp:90000},a:{rent:230000,exp:120000}}; // аренда 1-комн. и прочие расходы, ₸/мес
+
+/* ====== ДАННЫЕ ====== */
+const DISTR=['center','se','maik','prish','sort'];
+// Матрица примерного времени в пути на автобусе между районами, мин
+const TRAVEL={
+ center:{center:15,se:30,maik:35,prish:50,sort:25},
+ se:{center:30,se:15,maik:55,prish:70,sort:40},
+ maik:{center:35,se:55,maik:15,prish:60,sort:45},
+ prish:{center:50,se:70,maik:60,prish:15,sort:55},
+ sort:{center:25,se:40,maik:45,prish:55,sort:15}
+};
+const DL={
+ ru:{center:'Город / Центр',se:'Юго-Восток',maik:'Майкудук',prish:'Пришахтинск',sort:'Сортировка'},
+ kz:{center:'Қала орталығы',se:'Оңтүстік-Шығыс',maik:'Майқұдық',prish:'Пришахтинск',sort:'Сортировка'}
+};
+const IL={
+ ru:{it:'IT и разработка',industry:'Промышленность и инженерия',design:'Дизайн и медиа',business:'Бизнес и сервис'},
+ kz:{it:'IT және әзірлеу',industry:'Өнеркәсіп және инженерия',design:'Дизайн және медиа',business:'Бизнес және сервис'}
+};
+const DAYS={
+ ru:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
+ kz:['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі']
+};
+// kj/km — Караганда джун/мидл; aj/am — Астана джун/мидл (₸ в месяц, до налогов)
+const OPPS=[
+{id:'qa',fmt:'trial',minAge:14,district:'se',hours:4,tags:['it','design'],company:'IT-хаб «Терриконовая долина»',
+ title:{ru:'Стажёр-тестировщик (QA)',kz:'Стажёр-тестілеуші (QA)'},
+ mentor:{ru:'Данияр Ермекович',kz:'Данияр Ермекұлы'},
+ sal:{kj:300000,km:550000,aj:380000,am:720000},
+ tasks:{ru:['Пройдёшь по сценарию и найдёшь 3 ошибки в мобильном приложении','Запишешь баги в трекер задач простыми словами','Покажешь результат команде на мини-демо'],
+        kz:['Сценарий бойынша жүріп, мобильді қосымшадан 3 қателік табасың','Қателерді тапсырма трекеріне қарапайым тілмен жазасың','Нәтижені командаға шағын демода көрсетесің']}},
+{id:'auto',fmt:'day',minAge:16,district:'center',hours:8,tags:['industry','it'],company:'Завод «КарМашПрибор»',
+ title:{ru:'Инженер-автоматизатор: 1-дневная проба',kz:'Автоматтандыру инженері: 1 күндік сынақ'},
+ mentor:{ru:'Алексей Викторович',kz:'Алексей Викторұлы'},
+ sal:{kj:350000,km:650000,aj:430000,am:800000},
+ tasks:{ru:['Познакомишься с работой контроллера (ПЛК) на учебном стенде','Соберёшь простую схему «датчик — реле» под присмотром наставника','Посмотришь, как оператор следит за линией (только с сопровождением и в спецодежде)'],
+        kz:['Оқу стендісінде контроллердің (ПЛК) жұмысымен танысасың','Тәлімгердің қадағалауымен «датчик — реле» қарапайым схемасын жинайсың','Оператордың желіні қалай бақылайтынын көресің (тек ілесіп жүрумен және арнайы киіммен)']}},
+{id:'content',fmt:'trial',minAge:14,district:'maik',hours:4,tags:['design','business'],company:'Кофейня «Қара Алтын»',
+ title:{ru:'Помощник контент-мейкера',kz:'Контент-мейкер көмекшісі'},
+ mentor:{ru:'Мадина Нурлановна',kz:'Мадина Нұрланқызы'},
+ sal:{kj:220000,km:400000,aj:290000,am:520000},
+ tasks:{ru:['Снимешь 3 вертикальных видео про напитки на телефон','Придумаешь подписи и хэштеги для Instagram/TikTok','Составишь контент-план на неделю'],
+        kz:['Телефонмен сусындар туралы 3 тік бейне түсіресің','Instagram/TikTok үшін жазулар мен хэштегтер ойлап табасың','Аптаға контент-жоспар құрасың']}},
+{id:'logist',fmt:'day',minAge:16,district:'sort',hours:8,tags:['business','industry'],company:'Транспортная компания «СортТранс»',
+ title:{ru:'Теневая смена у логиста',kz:'Логистпен «көлеңке» ауысымы'},
+ mentor:{ru:'Ерлан Бауыржанович',kz:'Ерлан Бауыржанұлы'},
+ sal:{kj:280000,km:500000,aj:350000,am:620000},
+ tasks:{ru:['Посмотришь, как в таблице строится маршрут для 3 машин','Проверишь накладные и найдёшь ошибки в данных','Посидишь на планёрке диспетчеров'],
+        kz:['3 көлікке маршруттың кестеде қалай құрылатынын көресің','Жүкқұжаттарды тексеріп, деректерден қателерді табасың','Диспетчерлердің жоспарлау жиналысында отырасың']}},
+{id:'design',fmt:'trial',minAge:14,district:'center',hours:4,tags:['design','it'],company:'Дизайн-студия «Сарыарка Пиксель»',
+ title:{ru:'Помощник графического дизайнера',kz:'Графикалық дизайнер көмекшісі'},
+ mentor:{ru:'Алия Маратовна',kz:'Әлия Маратқызы'},
+ sal:{kj:250000,km:480000,aj:330000,am:620000},
+ tasks:{ru:['Сделаешь макет афиши для школьного события в Canva или Figma','Подберёшь шрифты и цвета под фирменный стиль','Получишь разбор своей работы от дизайнера'],
+        kz:['Мектеп іс-шарасына афиша макетін Canva немесе Figma-да жасайсың','Фирмалық стильге қаріп пен түстер таңдайсың','Жұмысыңның дизайнерден талдауын аласың']}},
+{id:'sales',fmt:'trial',minAge:14,district:'prish',hours:4,tags:['business'],company:'Торговый дом «Ақ Жол Маркет»',
+ title:{ru:'Помощник менеджера по продажам',kz:'Сату менеджерінің көмекшісі'},
+ mentor:{ru:'Гульнара Сериковна',kz:'Гүлнар Серікқызы'},
+ sal:{kj:230000,km:430000,aj:300000,am:560000},
+ tasks:{ru:['Разберёшь воронку продаж на примере 5 клиентов','Потренируешься отвечать на звонок клиента по скрипту','Посчитаешь скидку и маржу для одного заказа в Excel'],
+        kz:['5 клиент мысалында сату воронкасын талдайсың','Скрипт бойынша клиент қоңырауына жауап беруді жаттығасың','Excel-де бір тапсырыстың жеңілдігі мен маржасын есептейсің']}},
+{id:'lab',fmt:'trial',minAge:14,district:'se',hours:4,tags:['industry'],company:'Лаборатория КарТУ «МатериалТест»',
+ title:{ru:'Лаборант-исследователь материалов',kz:'Материалтанушы зертханашы'},
+ mentor:{ru:'Бекзат Талгатович',kz:'Бекзат Талғатұлы'},
+ sal:{kj:260000,km:470000,aj:330000,am:600000},
+ tasks:{ru:['Рассмотришь шлиф металла под микроскопом','Измеришь твёрдость образцов на учебном приборе','Запишешь результаты в протокол испытаний'],
+        kz:['Микроскоппен металл шлифін қарайсың','Оқу құралында үлгілердің қаттылығын өлшейсің','Нәтижелерді сынақ хаттамасына жазасың']}},
+{id:'web',fmt:'day',minAge:14,district:'maik',hours:8,tags:['it','design'],company:'Студия «Karaganda Web Lab»',
+ title:{ru:'Junior веб-разработчик: день с наставником',kz:'Junior веб-әзірлеуші: тәлімгермен бір күн'},
+ mentor:{ru:'Нурлан Асылбекович',kz:'Нұрлан Асылбекұлы'},
+ sal:{kj:320000,km:600000,aj:400000,am:780000},
+ tasks:{ru:['Соберёшь простую страницу-визитку на HTML и CSS','Исправишь баг в учебном проекте вместе с наставником','Узнаешь, как команда работает с Git и проверкой кода'],
+        kz:['HTML және CSS-пен қарапайым визитка-бет жинайсың','Тәлімгермен бірге оқу жобасындағы қатені түзетесің','Команданың Git және код тексерумен қалай жұмыс істейтінін білесің']}}
+];
+
+/* ====== ПЕРЕВОДЫ ====== */
+const T={
+ru:{title:'Карьерный старт: Караганда',sub:'Найди пробу профессии рядом с домом за 1 минуту',tabFind:'Подбор',tabBk:'Мои записи',
+ s1:'Расскажи о себе',age:'Класс / возраст',a1:'14–15 лет (9 класс)',a2:'16–17 лет (10–11 класс)',dist:'Твой район',int:'Что интересно?',free:'Свободное время',hrs:'{n} ч в неделю',
+ find:'Подобрать возможности',res:'Твои возможности',edit:'← Изменить параметры',match:'совпадение',bInt:'Интерес',bTime:'Время',bRoad:'Дорога',
+ road:'Дорога ~{n} мин на автобусе',roadLong:'дорога дольше 45 минут',need:'Нужно: {n} ч',
+ locked:'Недоступно в 14–15 лет: на тяжёлом производстве только с 16+. Посмотри безопасные форматы ниже.',lockedB:'Недоступно',
+ fmtTrial:'Проба 4 часа',fmtDay:'День с наставником',mentor:'Наставник',todo:'Что сделаешь на пробе',
+ salJ:'Джун',salM:'Мидл',salT:'Зарплата в Караганде',
+ calcT:'Калькулятор: остаться в Караганде vs переехать в Астану',cK:'Караганда',cA:'Астана',c0:'Стартовая зарплата',c3:'Зарплата через 3 года',cRent:'Аренда (1-комн.)',cExp:'Еда, дорога, коммуналка',cNet0:'На руках в начале',cNet3:'На руках через 3 года',
+ note:'После налогов ≈82%. Значения усреднённые, демо-данные.',vSame:'Через 3 года примерно поровну',vA:'Через 3 года в Астане на руках больше на {n}',vK:'Через 3 года в Караганде на руках больше на {n}',
+ apply:'Записаться на 1-дневную пробу / разговор с наставником',formT:'Запись',fName:'Имя',fAge:'Возраст',fMethod:'Способ связи',fContact:'Номер или @username',fDay:'Удобный день',send:'Отправить',cancel:'Отмена',
+ bkT:'Мои записи',bkEmpty:'Пока нет записей. Выбери возможность и нажми «Записаться».',wa:'Отправить заявку координатору в WhatsApp',del:'Удалить',saved:'Заявка сохранена!',
+ errName:'Напиши имя (минимум 2 символа)',errWa:'Введи номер полностью, например +7 7XX XXX XX XX',errTg:'Введи username: 5–32 символа, латиница, цифры или _',
+ demo:'Демо-режим: представлены тестовые данные компаний Караганды',priv:'Мы не просим ИИН, фамилию и адрес. Заявки хранятся только в твоём браузере.',
+ share:'Поделиться ссылкой',copied:'Ссылка скопирована',copyManual:'Скопируй ссылку:',tests:'Автотесты',
+ waMsg:'Здравствуйте! Хочу записаться: «{title}» ({company}, {district}). Имя: {name}, возраст: {age}. Связь: {method} {contact}. Удобный день: {day}.',
+ who:'Имя, возраст',how:'Связь',day:'День'},
+kz:{title:'Мансап бастауы: Қарағанды',sub:'Үйіңе жақын кәсіп сынағын 1 минутта тап',tabFind:'Іріктеу',tabBk:'Жазылымдарым',
+ s1:'Өзің туралы айт',age:'Сынып / жас',a1:'14–15 жас (9-сынып)',a2:'16–17 жас (10–11-сынып)',dist:'Сенің ауданың',int:'Не қызықтырады?',free:'Бос уақыт',hrs:'аптасына {n} сағ',
+ find:'Мүмкіндіктерді таңдау',res:'Сенің мүмкіндіктерің',edit:'← Параметрлерді өзгерту',match:'сәйкестік',bInt:'Қызығушылық',bTime:'Уақыт',bRoad:'Жол',
+ road:'Жол ~{n} мин автобуспен',roadLong:'жол 45 минуттан ұзақ',need:'Қажет: {n} сағ',
+ locked:'14–15 жасқа қолжетімсіз: ауыр өндірісте тек 16+ бастап. Төмендегі қауіпсіз форматтарды қара.',lockedB:'Қолжетімсіз',
+ fmtTrial:'4 сағаттық сынақ',fmtDay:'Тәлімгермен бір күн',mentor:'Тәлімгер',todo:'Сынақта не істейсің',
+ salJ:'Джуниор',salM:'Мидл',salT:'Қарағандыдағы жалақы',
+ calcT:'Калькулятор: Қарағандыда қалу vs Астанаға көшу',cK:'Қарағанды',cA:'Астана',c0:'Бастапқы жалақы',c3:'3 жылдан кейінгі жалақы',cRent:'Жалдау (1 бөлмелі)',cExp:'Тамақ, жол, коммуналдық',cNet0:'Қолға тиетіні (басында)',cNet3:'Қолға тиетіні (3 жылдан соң)',
+ note:'Салықтан кейін ≈82%. Мәндер орташаланған, демо-деректер.',vSame:'3 жылдан кейін шамамен тең',vA:'3 жылдан кейін Астанада қолға {n} көп тиеді',vK:'3 жылдан кейін Қарағандыда қолға {n} көп тиеді',
+ apply:'1 күндік сынаққа / тәлімгермен сөйлесуге жазылу',formT:'Жазылу',fName:'Атың',fAge:'Жасың',fMethod:'Байланыс тәсілі',fContact:'Нөмір немесе @username',fDay:'Ыңғайлы күн',send:'Жіберу',cancel:'Бас тарту',
+ bkT:'Менің жазылымдарым',bkEmpty:'Әзірге жазылым жоқ. Мүмкіндікті таңдап, «Жазылу» батырмасын бас.',wa:'Өтінімді үйлестірушіге WhatsApp-қа жіберу',del:'Жою',saved:'Өтінім сақталды!',
+ errName:'Атыңды жаз (кемінде 2 таңба)',errWa:'Нөмірді толық енгіз, мысалы +7 7XX XXX XX XX',errTg:'Username енгіз: 5–32 таңба, латын әріптері, сандар немесе _',
+ demo:'Демо-режим: Қарағанды компанияларының тест деректері ұсынылған',priv:'ЖСН, тегі және мекенжайы сұралмайды. Өтінімдер тек сенің браузеріңде сақталады.',
+ share:'Сілтемемен бөлісу',copied:'Сілтеме көшірілді',copyManual:'Сілтемені көшір:',tests:'Автотесттер',
+ waMsg:'Сәлеметсіз бе! Мына мүмкіндікке жазылғым келеді: «{title}» ({company}, {district}). Аты: {name}, жасы: {age}. Байланыс: {method} {contact}. Ыңғайлы күн: {day}.',
+ who:'Аты, жасы',how:'Байланыс',day:'Күні'}
+};
+
+/* ====== СОСТОЯНИЕ ====== */
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const S={lang:load('ks_lang','ru'),p:load('ks_profile',{age:14,district:'center',interest:'it',hours:8}),view:'form',bk:load('ks_bookings',[]),cur:null,draft:null};
+if(!T[S.lang])S.lang='ru';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function t(k,v){let s=T[S.lang][k]!==undefined?T[S.lang][k]:T.ru[k];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
+const money=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ru-RU')+' ₸';
+
+/* ====== СКОРИНГ (чистый JS) ====== */
+function score(o,p){
+  const mins=TRAVEL[p.district][o.district];
+  // 1) Возрастной фильтр: 14–15 лет не допускаются к 16+ сменам (тяжёлое производство)
+  const locked=p.age<16&&o.minAge>=16;
+  // 2) Интерес: главный тег 40, второстепенный 25, нет совпадения 5
+  const ip=o.tags[0]===p.interest?40:(o.tags.indexOf(p.interest)>-1?25:5);
+  // 3) Время: хватает часов — 30, иначе пропорционально
+  const tp=o.hours<=p.hours?30:Math.round(30*p.hours/o.hours);
+  // 4) Дорога: ≤30 мин — 30; 30–45 — плавно до 25; >45 — штраф до 0 на 90 мин
+  let cp;
+  if(mins<=30)cp=30;
+  else if(mins<=45)cp=30-(mins-30)/15*5;
+  else cp=Math.max(0,25-(mins-45)*25/45);
+  cp=Math.round(cp);
+  // total всегда в диапазоне 0–100; недоступность выражена отдельным флагом locked
+  return {locked,mins,ip,tp,cp,total:Math.max(0,Math.min(100,ip+tp+cp))};
+}
+
+/* ====== КАЛЬКУЛЯТОР: на руки = зарплата × NET − аренда − прочие расходы ====== */
+function calcNet(sal,cost,net){
+  cost=cost||COST;net=(net===undefined)?NET:net;
+  const f=function(gross,c){return Math.round(gross*net)-c.rent-c.exp};
+  return {k0:f(sal.kj,cost.k),k3:f(sal.km,cost.k),a0:f(sal.aj,cost.a),a3:f(sal.am,cost.a)};
+}
+
+/* ====== ВИДЫ ====== */
+function chips(k,opts,val){
+  return '<div class="chips">'+opts.map(o=>'<button type="button" class="chip" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(val)===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div>';
+}
+function viewForm(){
+  const L=S.lang,p=S.p;
+  return '<div class="card"><h2>'+esc(t('s1'))+'</h2><p class="mut">'+esc(t('sub'))+'</p>'+
+   '<div class="grp"><b>'+esc(t('age'))+'</b>'+chips('age',[[14,t('a1')],[16,t('a2')]],p.age)+'</div>'+
+   '<div class="grp"><b>'+esc(t('dist'))+'</b>'+chips('district',DISTR.map(d=>[d,DL[L][d]]),p.district)+'</div>'+
+   '<div class="grp"><b>'+esc(t('int'))+'</b>'+chips('interest',Object.keys(IL[L]).map(k=>[k,IL[L][k]]),p.interest)+'</div>'+
+   '<div class="grp"><b>'+esc(t('free'))+'</b>'+chips('hours',[4,8,12].map(h=>[h,t('hrs',{n:h})]),p.hours)+'</div>'+
+   '<button class="btn" data-go="results">'+esc(t('find'))+'</button></div>';
+}
+function calc(o){
+  const s=o.sal,K=COST.k,A=COST.a,c=calcNet(s);
+  const diff=c.a3-c.k3;
+  let v;
+  if(Math.abs(diff)<20000)v=t('vSame');else if(diff>0)v=t('vA',{n:money(diff)});else v=t('vK',{n:money(-diff)});
+  const cell=n=>'<td class="'+(n<0?'neg':'')+'">'+money(n)+'</td>';
+  return '<details><summary>'+esc(t('calcT'))+'</summary><table><tr><th></th><th>'+esc(t('cK'))+'</th><th>'+esc(t('cA'))+'</th></tr>'+
+   '<tr><td>'+esc(t('c0'))+'</td><td>'+money(s.kj)+'</td><td>'+money(s.aj)+'</td></tr>'+
+   '<tr><td>'+esc(t('c3'))+'</td><td>'+money(s.km)+'</td><td>'+money(s.am)+'</td></tr>'+
+   '<tr><td>'+esc(t('cRent'))+'</td><td>−'+money(K.rent)+'</td><td>−'+money(A.rent)+'</td></tr>'+
+   '<tr><td>'+esc(t('cExp'))+'</td><td>−'+money(K.exp)+'</td><td>−'+money(A.exp)+'</td></tr>'+
+   '<tr class="net"><td>'+esc(t('cNet0'))+'</td>'+cell(c.k0)+cell(c.a0)+'</tr>'+
+   '<tr class="net"><td>'+esc(t('cNet3'))+'</td>'+cell(c.k3)+cell(c.a3)+'</tr></table>'+
+   '<p class="verdict">'+esc(v)+'</p><p class="note">'+esc(t('note'))+'</p></details>';
+}
+function card(x){
+  const o=x.o,r=x.r,L=S.lang;
+  let h='<article class="card'+(r.locked?' lock':'')+'"><div class="bs"><span class="b f">'+esc(t(o.fmt==='day'?'fmtDay':'fmtTrial'))+'</span><span class="b a">'+o.minAge+'+</span>'+
+    o.tags.map(function(k){return '<span class="b i">'+esc(IL[L][k])+'</span>'}).join('')+
+    (r.locked?'<span class="b l">'+esc(t('lockedB'))+'</span>':'')+'</div>';
+  h+='<div class="hd"><h3>'+esc(o.title[L])+'</h3>'+(r.locked?'':'<span class="pct">'+r.total+'%</span>')+'</div>'+
+     '<p class="co">'+esc(o.company)+' · '+esc(DL[L][o.district])+'</p>';
+  if(r.locked){
+    h+='<p class="warn">'+esc(t('locked'))+'</p>';
+  }else{
+    const col=r.total>=75?'#2a9d8f':r.total>=50?'#e9a23b':'#c9707a';
+    h+='<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+r.total+'"><i style="width:'+r.total+'%;background:'+col+'"></i></div>'+
+       '<p class="brk">'+esc(t('match'))+': '+esc(t('bInt'))+' '+r.ip+'/40 · '+esc(t('bTime'))+' '+r.tp+'/30 · '+esc(t('bRoad'))+' '+r.cp+'/30</p>';
+  }
+  h+='<p class="meta">🚌 '+esc(t('road',{n:r.mins}))+(r.mins>45?' <span class="warn">('+esc(t('roadLong'))+')</span>':'')+
+     '<br>⏱ '+esc(t('need',{n:o.hours}))+(o.hours>S.p.hours?' <span class="warn">&gt; '+esc(t('hrs',{n:S.p.hours}))+'</span>':'')+'</p>';
+  h+='<p class="meta"><b>'+esc(t('todo'))+':</b></p><ul>'+o.tasks[L].map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>';
+  h+='<p class="meta"><b>'+esc(t('mentor'))+':</b> '+esc(o.mentor[L])+'</p>';
+  h+='<p class="meta"><b>'+esc(t('salT'))+':</b> '+esc(t('salJ'))+' '+money(o.sal.kj)+' · '+esc(t('salM'))+' '+money(o.sal.km)+'</p>';
+  h+=calc(o);
+  h+='<button class="btn" data-apply="'+o.id+'"'+(r.locked?' disabled':'')+'>'+esc(t('apply'))+'</button></article>';
+  return h;
+}
+function viewResults(){
+  // доступные — выше, внутри групп сортировка по убыванию Match Score
+  const list=OPPS.map(o=>({o:o,r:score(o,S.p)})).sort((a,b)=>(a.r.locked-b.r.locked)||(b.r.total-a.r.total));
+  return '<button class="btn sec" data-go="form" style="margin-bottom:12px">'+esc(t('edit'))+'</button><h2>'+esc(t('res'))+'</h2>'+
+   '<p class="mut">'+esc(S.p.age===14?t('a1'):t('a2'))+' · '+esc(DL[S.lang][S.p.district])+' · '+esc(IL[S.lang][S.p.interest])+' · '+esc(t('hrs',{n:S.p.hours}))+'</p>'+
+   list.map(card).join('');
+}
+function waLink(b,o){
+  const msg=t('waMsg',{title:o.title[S.lang],company:o.company,district:DL[S.lang][o.district],name:b.name,age:b.age,
+    method:b.method==='telegram'?'Telegram':'WhatsApp',contact:b.contact,day:DAYS[S.lang][b.day]});
+  return 'https://wa.me/'+CFG.coord+'?text='+encodeURIComponent(msg);
+}
+function viewBookings(){
+  let h='<h2>'+esc(t('bkT'))+'</h2>';
+  if(!S.bk.length)return h+'<div class="card"><p style="margin:0">'+esc(t('bkEmpty'))+'</p></div>';
+  return h+S.bk.map(b=>{
+    const o=OPPS.find(x=>x.id===b.oid);if(!o)return '';
+    return '<div class="card"><div class="bs"><span class="b f">'+esc(t(o.fmt==='day'?'fmtDay':'fmtTrial'))+'</span></div><h3>'+esc(o.title[S.lang])+'</h3>'+
+     '<p class="co">'+esc(o.company)+' · '+esc(DL[S.lang][o.district])+'</p>'+
+     '<p class="meta"><b>'+esc(t('who'))+':</b> '+esc(b.name)+', '+esc(b.age)+'<br><b>'+esc(t('how'))+':</b> '+(b.method==='telegram'?'Telegram':'WhatsApp')+' '+esc(b.contact)+
+     '<br><b>'+esc(t('day'))+':</b> '+esc(DAYS[S.lang][b.day])+'</p>'+
+     '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(b,o)+'">'+esc(t('wa'))+'</a>'+
+     '<button class="btn del" data-del="'+b.id+'">'+esc(t('del'))+'</button></div>';
+  }).join('');
+}
+
+/* ====== МОДАЛКА ЗАПИСИ ====== */
+const ph=m=>m==='telegram'?'@username':'+7 7XX XXX XX XX';
+function openModal(id){
+  S.cur=id;S.draft={name:'',age:S.p.age,method:'whatsapp',contact:'',day:'0'};
+  $('#ov').hidden=false;renderModal();
+}
+function closeModal(){$('#ov').hidden=true;S.cur=null}
+function renderModal(){
+  const o=OPPS.find(x=>x.id===S.cur),d=S.draft,L=S.lang;
+  const ages=S.p.age<16?[14,15]:[16,17];
+  $('#ov').innerHTML='<form id="bf" class="sheet" role="dialog" aria-modal="true" novalidate><h2>'+esc(t('formT'))+'</h2><p class="mut">'+esc(o.title[L])+' · '+esc(o.company)+'</p>'+
+   '<label>'+esc(t('fName'))+'<input name="name" maxlength="30" autocomplete="given-name" value="'+esc(d.name)+'"></label><p class="ferr" id="e-name"></p>'+
+   '<label>'+esc(t('fAge'))+'<select name="age">'+ages.map(a=>'<option value="'+a+'"'+(+d.age===a?' selected':'')+'>'+a+'</option>').join('')+'</select></label>'+
+   '<label>'+esc(t('fMethod'))+'<select name="method"><option value="whatsapp"'+(d.method==='whatsapp'?' selected':'')+'>WhatsApp</option><option value="telegram"'+(d.method==='telegram'?' selected':'')+'>Telegram</option></select></label>'+
+   '<label>'+esc(t('fContact'))+'<input name="contact" maxlength="40" inputmode="'+(d.method==='telegram'?'text':'tel')+'" autocapitalize="none" autocomplete="off" placeholder="'+esc(ph(d.method))+'" value="'+esc(d.contact)+'"></label><p class="ferr" id="e-contact"></p>'+
+   '<label>'+esc(t('fDay'))+'<select name="day">'+DAYS[L].map((n,i)=>'<option value="'+i+'"'+(+d.day===i?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'+
+   '<div class="row"><button type="button" class="btn sec" data-close>'+esc(t('cancel'))+'</button><button type="submit" class="btn">'+esc(t('send'))+'</button></div></form>';
+}
+// Проверка и нормализация данных формы
+function validate(d){
+  const e={},name=d.name.trim(),c=d.contact.trim();
+  let norm=c;
+  if(name.length<2)e.name=t('errName');
+  if(d.method==='telegram'){
+    const u=c.replace(/^@/,'');
+    if(!/^[A-Za-z0-9_]{5,32}$/.test(u))e.contact=t('errTg');else norm='@'+u;
+  }else{
+    let g=c.replace(/\D/g,'');
+    if(g.length===10)g='7'+g;else if(g.length===11&&g.charAt(0)==='8')g='7'+g.slice(1);
+    if(g.length<11||g.length>15)e.contact=t('errWa');else norm='+'+g;
+  }
+  return {e:e,name:name,contact:norm};
+}
+function setErr(field,msg){
+  const box=$('#e-'+field),inp=document.querySelector('#bf [name='+field+']');
+  if(box)box.textContent=msg||'';
+  if(inp){if(msg)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid')}
+}
+
+/* ====== РЕНДЕР ====== */
+function render(){
+  document.documentElement.lang=S.lang==='kz'?'kk':'ru';
+  document.title=t('title');
+  $('#h-title').textContent=t('title');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $('#tab-find').textContent=t('tabFind');
+  $('#tab-bk').textContent=t('tabBk')+' ('+S.bk.length+')';
+  $('#tab-find').setAttribute('aria-pressed',S.view!=='bookings');
+  $('#tab-bk').setAttribute('aria-pressed',S.view==='bookings');
+  $('#foot').innerHTML='<p>'+esc(t('demo'))+'</p><p>'+esc(t('priv'))+'</p>'+
+    '<p class="frow"><span class="ver">'+VERSION+'</span><button type="button" class="lnk" data-share>🔗 '+esc(t('share'))+'</button><a class="lnk" href="?test=1">'+esc(t('tests'))+'</a></p>';
+  $('#app').innerHTML=S.view==='results'?viewResults():S.view==='bookings'?viewBookings():viewForm();
+  if(!$('#ov').hidden)renderModal();
+}
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},2400)}
+
+/* ====== ПОДЕЛИТЬСЯ / СКОПИРОВАТЬ ССЫЛКУ ====== */
+function copyLink(url){
+  function fallback(){
+    try{
+      const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      const ok=document.execCommand('copy');document.body.removeChild(ta);
+      if(ok){toast(t('copied'));return}
+    }catch(e){}
+    window.prompt(t('copyManual'),url);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){toast(t('copied'))},fallback);
+  }else fallback();
+}
+function shareLink(){
+  const url=location.href.split('#')[0].split('?')[0];
+  if(navigator.share){
+    navigator.share({title:t('title'),text:t('sub'),url:url}).catch(function(e){if(!e||e.name!=='AbortError')copyLink(url)});
+  }else copyLink(url);
+}
+
+/* ====== ВСТРОЕННЫЕ АВТОТЕСТЫ ======
+   Запуск: runSelfTests() в консоли браузера или открыть страницу с ?test=1 */
+function runSelfTests(){
+  const res=[];
+  function add(name,fn){
+    let pass=false,detail='';
+    try{const r=fn();pass=!!r.ok;detail=r.msg}catch(e){detail='Ошибка выполнения: '+e.message}
+    res.push({name:name,pass:pass,detail:detail});
+  }
+
+  add('1. Возрастной фильтр: 14–15 лет → смены 16+ недоступны',function(){
+    let n=0;const bad=[];
+    [14,15,16,17].forEach(function(age){DISTR.forEach(function(d){OPPS.forEach(function(o){
+      const r=score(o,{age:age,district:d,interest:'it',hours:8});
+      const expected=age<16&&o.minAge>=16;
+      n++;if(r.locked!==expected)bad.push(o.id+'@'+age);
+    })})});
+    const heavy=OPPS.filter(function(o){return o.minAge>=16}).length;
+    const safe=OPPS.filter(function(o){return o.minAge<16}).length;
+    return {ok:bad.length===0&&heavy>0&&safe>0,msg:n+' проверок; смен 16+: '+heavy+', безопасных 14+: '+safe+(bad.length?'; ошибки: '+bad.join(', '):'')};
+  });
+
+  add('2. Матрица логистики: внутри района быстрее, чем Майкудук → Юго-Восток',function(){
+    const base=TRAVEL.maik.se,slow=[],asym=[];
+    DISTR.forEach(function(a){
+      if(!(TRAVEL[a][a]<base))slow.push(a);
+      DISTR.forEach(function(b){if(TRAVEL[a][b]!==TRAVEL[b][a])asym.push(a+'-'+b)});
+    });
+    return {ok:slow.length===0&&asym.length===0,msg:'в районе: '+DISTR.map(function(d){return TRAVEL[d][d]}).join('/')+' мин < Майкудук→Юго-Восток: '+base+' мин; матрица симметрична: '+(asym.length===0?'да':'нет')};
+  });
+
+  add('3. Скоринг: Match Score всегда в диапазоне 0–100%',function(){
+    let n=0,min=1e9,max=-1e9;const bad=[];
+    [14,15,16,17].forEach(function(age){DISTR.forEach(function(d){Object.keys(IL.ru).forEach(function(i){[4,8,12].forEach(function(h){OPPS.forEach(function(o){
+      const r=score(o,{age:age,district:d,interest:i,hours:h});
+      n++;min=Math.min(min,r.total);max=Math.max(max,r.total);
+      if(!isFinite(r.total)||r.total<0||r.total>100)bad.push(o.id+'/'+age+'/'+d+'/'+i+'/'+h);
+    })})})})});
+    return {ok:bad.length===0&&n>0,msg:n+' комбинаций; min='+min+'%, max='+max+'%'+(bad.length?'; вне диапазона: '+bad.slice(0,3).join(', '):'')};
+  });
+
+  add('4. Калькулятор «Караганда vs Астана»: чистый остаток с учётом аренды',function(){
+    const cost={k:{rent:120000,exp:90000},a:{rent:230000,exp:120000}};
+    const sal={kj:300000,km:550000,aj:380000,am:720000};
+    const c=calcNet(sal,cost,0.82);
+    // ручной расчёт: 300000×0.82−120000−90000 = 36000 и т.д.
+    const okFix=c.k0===36000&&c.k3===241000&&c.a0===-38400&&c.a3===240400;
+    // аренда реально вычитается: без аренды остаток больше ровно на её сумму
+    const noRent=calcNet(sal,{k:{rent:0,exp:90000},a:{rent:0,exp:120000}},0.82);
+    const okRent=(noRent.k0-c.k0===120000)&&(noRent.a0-c.a0===230000);
+    // на всех реальных данных значения конечны
+    const okAll=OPPS.every(function(o){const r=calcNet(o.sal);return isFinite(r.k0)&&isFinite(r.k3)&&isFinite(r.a0)&&isFinite(r.a3)});
+    return {ok:okFix&&okRent&&okAll,msg:'Караганда: '+c.k0+' → '+c.k3+' ₸; Астана: '+c.a0+' → '+c.a3+' ₸; аренда вычитается: '+(okRent?'да':'нет')};
+  });
+
+  const passed=res.filter(function(x){return x.pass}).length;
+  if(window.console&&console.table)console.table(res.map(function(x){return {test:x.name,status:x.pass?'PASS':'FAIL',detail:x.detail}}));
+  const box=$('#tests');
+  box.innerHTML='<div class="box"><h4>Self-tests '+VERSION+': '+passed+'/'+res.length+' PASS</h4>'+
+    res.map(function(x){return '<div class="r"><span class="st '+(x.pass?'pass':'fail')+'">'+(x.pass?'PASS':'FAIL')+'</span><span>'+esc(x.name)+'<small>'+esc(x.detail)+'</small></span></div>'}).join('')+'</div>';
+  box.hidden=false;
+  return res;
+}
+
+/* ====== СОБЫТИЯ ====== */
+document.addEventListener('click',function(e){
+  const el=e.target.closest('button,[data-lang]');if(!el)return;
+  const d=el.dataset;
+  if(d.lang){S.lang=d.lang;save('ks_lang',S.lang);render();return}
+  if(d.tab){S.view=d.tab;render();window.scrollTo(0,0);return}
+  if(d.k){S.p[d.k]=(d.k==='age'||d.k==='hours')?+d.v:d.v;save('ks_profile',S.p);render();return}
+  if(d.go){S.view=d.go;render();window.scrollTo(0,0);return}
+  if(d.apply){openModal(d.apply);return}
+  if('close' in d){closeModal();return}
+  if('share' in d){shareLink();return}
+  if(d.del){S.bk=S.bk.filter(b=>String(b.id)!==d.del);save('ks_bookings',S.bk);render();return}
+});
+function onField(e){
+  const f=e.target;
+  if(!f.form||f.form.id!=='bf')return;
+  S.draft[f.name]=f.value;
+  if(f.name==='name'||f.name==='contact')setErr(f.name,'');
+  if(f.name==='method'&&e.type==='change'){
+    // динамически меняем подсказку и тип клавиатуры, не перерисовывая форму
+    const c=f.form.elements.contact;
+    c.placeholder=ph(f.value);
+    c.inputMode=f.value==='telegram'?'text':'tel';
+    setErr('contact','');
+  }
+}
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ov').hidden)closeModal()});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='bf')return;
+  e.preventDefault();
+  const d=S.draft,v=validate(d);
+  setErr('name',v.e.name);setErr('contact',v.e.contact);
+  if(v.e.name||v.e.contact){
+    const first=document.querySelector('#bf [name='+(v.e.name?'name':'contact')+']');
+    if(first)first.focus();
+    return;
+  }
+  S.bk.unshift({id:Date.now(),oid:S.cur,name:v.name,age:+d.age,method:d.method,contact:v.contact,day:+d.day});
+  save('ks_bookings',S.bk);closeModal();S.view='bookings';render();window.scrollTo(0,0);toast(t('saved'));
+});
+$('#ov').addEventListener('click',function(e){if(e.target.id==='ov')closeModal()});
+
+render();
+if(/[?&]test=1(&|$)/.test(location.search)){runSelfTests();$('#tests').scrollIntoView()}
+</script>
+</body>
+</html>
